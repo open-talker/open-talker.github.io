@@ -276,7 +276,7 @@ function keepOfflineCopy() {
 onPress(find("home"), goHome);
 onPress(find("back"), goBack);
 onPress(find("yes-no"), () => openBoard("yes-no"));
-onPress(find("message"), speakMessage);
+onPress(find("message"), () => { if (message.words.length) speakMessage(); }); // an empty bar stays quiet; only Speak repeats the last message
 onPress(find("speak"), speakMessage);
 onPress(find("erase"), () => { message = removeLast(message); showMessage(); });
 onPress(find("clear"), () => { message = clearAll(message); showMessage(); });

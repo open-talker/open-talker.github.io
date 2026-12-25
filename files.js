@@ -1,5 +1,5 @@
 // Made by tools/make-file-list.mjs. Don't edit it by hand.
-self.VERSION = "5a8b1f16";
+self.VERSION = "41ff49f2";
 self.FILES = {
   "audio/voice-1/all-done.mp3": "sha256-u2TOyYHGF5LqGV/HtHy4SKF1KeHqn4yBqyhh6yfpgGw=",
   "audio/voice-1/apple.mp3": "sha256-vOAhMhkgfX5JbFlUsWxnogbmVdeJvevxmTADFmCRnKE=",
@@ -596,7 +596,7 @@ self.FILES = {
   "icons/icon.svg": "sha256-u2nh65WzR15FTa5OLQZseN2r6zrCzf0xRrAHfpDudAU=",
   "index.html": "sha256-6Q0qBkWkYQ6qRSLwZLgvuRXVmm3zAOvHqVNy4Eb9+G0=",
   "install/index.html": "sha256-lLxIhCJfZLaq2/2TRsvrQn16+YD9fiXcF79WiYVS7kg=",
-  "js/app.js": "sha256-9P0DQetCwVD0iAiasqyNxKOVqrQX02QoVpXkygpjZr8=",
+  "js/app.js": "sha256-lzQh6lixZMhwypXMeZJ3o0aGjjY1Q4Pcv4esHPUmvx4=",
   "js/layout.js": "sha256-NTwReQ/vUuyf+2gPxkDjRFWUiA4uOXxpNQLKtOwPwxY=",
   "js/message.js": "sha256-sV5TstyoDWQrLAwt9KJPKiPDPBpC2Pf/BPPMfHSYjw0=",
   "js/settings.js": "sha256-IvAciL5Di6XJOJZhkS1B07qch1OsgxSkPJUfz1oZJ4M=",
