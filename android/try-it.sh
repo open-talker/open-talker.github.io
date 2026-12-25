@@ -32,7 +32,6 @@ kill -0 $! 2> /dev/null || not_tried "the emulator stopped right away"
 timeout 240 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' < /dev/null || not_tried "the emulated tablet didn't start"
 size=$(adb shell wm size)
 [[ "$size" == *1920x1200* ]] || not_tried "the emulated screen is the wrong size: $size"
-adb shell settings put system accelerometer_rotation 0
 sleep 5
 
 picture() { adb exec-out screencap -p > "$results/$1.png"; }
@@ -63,11 +62,12 @@ expect() { # the words that should be on the screen, and what that proves
   fail "$2"
 }
 
-turn() { # 0 is sideways, 1 is upright
+turn() { # 0 is sideways, 3 is upright
   local try
   for try in 1 2 3; do
+    adb shell settings put system accelerometer_rotation 0 # reading the screen can turn the tilt sensor back on
     adb shell settings put system user_rotation "$1"
-    sleep 4 # reading the screen locks it the way it's facing, so let it finish turning first
+    sleep 4
     if [[ "$(screen)" == *"rotation=\"$1\""* ]]; then return; fi
   done
   adb shell dumpsys window displays > "$results/displays.txt" || true
@@ -100,7 +100,7 @@ expect 'Buttons on each screen' "holding the corner opens the grown-ups page"
 picture 4-grown-ups
 tap "Back to talking"
 expect 'all done' "back to talking"
-turn 1
+turn 3
 tap want
 expect 'Message: want.' "it works held upright, and a new message starts after speaking"
 picture 5-upright
