@@ -15,13 +15,17 @@ PS4='$(date +%T) '
 set -x
 note() { echo "$1" | tee -a "$results/results.txt"; }
 not_tried() { note "NOT TRIED: $1"; exit 75; }
+export ANDROID_AVD_HOME="$HOME/.android/avd" # the tools don't agree on a folder unless they're told
+mkdir -p "$ANDROID_AVD_HOME"
 PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
 
 yes | timeout 60 sdkmanager --licenses > /dev/null 2>&1 || true
 timeout 300 sdkmanager emulator platform-tools "$image" > "$results/setup.txt" 2>&1 < /dev/null || not_tried "the emulator couldn't be installed"
 echo no | timeout 60 avdmanager create avd --force --name tablet --package "$image" >> "$results/setup.txt" 2>&1 || not_tried "the emulated tablet couldn't be made"
 emulator -avd tablet -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 4 > "$results/emulator.txt" 2>&1 &
-trap 'adb logcat -d -t 4000 > "$results/log.txt" 2>&1 || true; adb emu kill > /dev/null 2>&1 || true' EXIT
+trap 'timeout 30 adb logcat -d -t 4000 > "$results/log.txt" 2>&1 || true; timeout 20 adb emu kill > /dev/null 2>&1 || true' EXIT
+sleep 5
+kill -0 $! 2> /dev/null || not_tried "the emulator stopped right away"
 timeout 240 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' < /dev/null || not_tried "the emulated tablet didn't start"
 adb shell wm size 1920x1200
 adb shell wm density 240 # makes the page 1280 by 800, the same as on a Fire HD 10
