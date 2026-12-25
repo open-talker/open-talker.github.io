@@ -1,0 +1,28 @@
+/* One board on each sheet of letter paper, turned sideways. The buttons get their looks from css/app.css. */
+@page { size: letter landscape; margin: 0.4in; }
+html, body { height: auto; overflow: visible; }
+.sheet {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-gap: 8px;
+  width: 10.2in;
+  height: 7.6in;
+  margin: 0 auto 24px;
+  padding: 0.1in;
+  background: #fff;
+  break-inside: avoid;
+  break-after: page;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet:last-child { break-after: auto; }
+.sheet h2 { margin: 0; font-size: 18px; }
+.sheet p { max-width: none; margin: 0; color: var(--quiet); font-size: 10px; }
+.sheet .level-1 .tile { font-size: 25px; }
+.sheet .level-2 .tile { font-size: 15px; }
+.sheet .huge .tile { font-size: 44px; }
+@media print {
+  .screen-only { display: none; }
+  body { background: #fff; }
+  .sheet { margin: 0; padding: 0; }
+}

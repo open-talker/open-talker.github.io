@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { fileList, neededFiles } from "../tools/make-file-list.mjs";
 
 const inFolder = (folder) => readdirSync(folder).filter((name) => /\.(html|js|css|json)$/.test(name)).map((name) => `${folder}/${name}`);
-const pages = ["index.html", "manifest.json", "sw.js", ...["css", "js", "install", "device-test"].flatMap(inFolder)];
+const pages = ["index.html", "manifest.json", "sw.js", ...["css", "js", "install", "print", "device-test"].flatMap(inFolder)];
 const allowed = ["https://github.com/open-talker/"]; // the app download, which a person taps. Pages never load it by themselves.
 
 test("pages only point to files that exist", () => {

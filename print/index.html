@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Paper boards: prints every board with each word in the same place as on the screen, for when the tablet can't be used. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper boards</title>
+  <link rel="icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="print.css">
+  <script type="module" src="print.js"></script>
+</head>
+<body>
+  <div class="page screen-only">
+    <h1>Paper boards</h1>
+    <p>Print these on a computer, in color, on letter paper turned sideways. Every word is in the same place as on the tablet, so a paper copy still works when the tablet is charging, wet or broken. Point to the words together, and say them out loud.</p>
+    <div class="choices">
+      <button type="button" data-level="1"><b>12 big buttons</b>6 pages</button>
+      <button type="button" data-level="2"><b>24 buttons</b>10 pages</button>
+    </div>
+    <button id="print" class="main" type="button">Print</button>
+  </div>
+  <main id="sheets"></main>
+</body>
+</html>

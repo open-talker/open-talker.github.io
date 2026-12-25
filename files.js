@@ -1,5 +1,5 @@
 // Made by tools/make-file-list.mjs. Don't edit it by hand.
-self.VERSION = "e58c27e4";
+self.VERSION = "76bfa519";
 self.FILES = {
   "audio/voice-1/all-done.mp3": "sha256-u2TOyYHGF5LqGV/HtHy4SKF1KeHqn4yBqyhh6yfpgGw=",
   "audio/voice-1/apple.mp3": "sha256-vOAhMhkgfX5JbFlUsWxnogbmVdeJvevxmTADFmCRnKE=",
@@ -594,8 +594,8 @@ self.FILES = {
   "icons/icon-192.png": "sha256-S4IL7xXgX57mbxeMxtEwvcS+Uw3tt9jS3Yp9MjEdKtc=",
   "icons/icon-512.png": "sha256-j8xJ+XHfkivVKog/QxoJ3L5zVvCwKD7gaxrAk1dS6+k=",
   "icons/icon.svg": "sha256-u2nh65WzR15FTa5OLQZseN2r6zrCzf0xRrAHfpDudAU=",
-  "index.html": "sha256-eeMDVUVn+tVNfqlVQjIMMvO8FeCPmikj0RvFn+Ogy2Y=",
-  "install/index.html": "sha256-mer9meZb+/AOlLQZUKOrHjJnxfIy1RATYIuMf2QR+co=",
+  "index.html": "sha256-6Q0qBkWkYQ6qRSLwZLgvuRXVmm3zAOvHqVNy4Eb9+G0=",
+  "install/index.html": "sha256-lLxIhCJfZLaq2/2TRsvrQn16+YD9fiXcF79WiYVS7kg=",
   "js/app.js": "sha256-vMcbAkfZgnjDv/UgctQdZNQU6y5PzrWEU5F8KrVNJl0=",
   "js/layout.js": "sha256-NTwReQ/vUuyf+2gPxkDjRFWUiA4uOXxpNQLKtOwPwxY=",
   "js/message.js": "sha256-sV5TstyoDWQrLAwt9KJPKiPDPBpC2Pf/BPPMfHSYjw0=",
@@ -603,6 +603,9 @@ self.FILES = {
   "js/speech.js": "sha256-uSqHthA4+zQnPbeiXQAhZt+MUXaRHkmEgr88BIHSFlE=",
   "js/starter-boards.js": "sha256-w2kmG08XmyYKMQFG6TiOrk7+RL0l4D2zRkgyhLoZq0M=",
   "manifest.json": "sha256-CWp55raYiaHeZEdmnk3kwDZup7qw4bzSucP1Gk2+fGU=",
+  "print/index.html": "sha256-0L09rD7ayvuElr9AHs/5vkMabFZZlma6gMPoIwyT0JQ=",
+  "print/print.css": "sha256-cpkzfgq1RJNCSmkeIG9G11vpuIKrz9cuGIDGWBZDB6Q=",
+  "print/print.js": "sha256-Zjar4cYd4TR0+V3IwjjB/1xNrYvBhdvn/X5pquFdmq0=",
   "symbols/mulberry/EN-symbols/apple.svg": "sha256-4KavVa+udUR6Ebs4Vg2BxPDmeDz82J4uH8+i7w+9k54=",
   "symbols/mulberry/EN-symbols/arm.svg": "sha256-ByU5QTPyibH22kBZvnq/AOhFFaOmcvJw5OQwR4yhiiQ=",
   "symbols/mulberry/EN-symbols/back_1.svg": "sha256-v/wPLgxD0FsduxUJhrpPAduEFbjGXEXvZQ1qpMBd+gY=",

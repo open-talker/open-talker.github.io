@@ -18,7 +18,7 @@ export function neededFiles() {
   const words = buttons.filter(({ action }) => action === "word").map(({ speak }) => clipName(speak));
   return [...new Set([
     "index.html", "manifest.json",
-    ...["css", "icons", "js", "install", "device-test"].flatMap(everythingIn),
+    ...["css", "icons", "js", "install", "print", "device-test"].flatMap(everythingIn),
     ...buttons.map(({ picture }) => picture),
     ...VOICES.flatMap((voice) => words.map((word) => `audio/${voice}/${word}.mp3`)),
   ])].filter((path) => !path.endsWith(".md")).sort();
