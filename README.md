@@ -7,11 +7,17 @@ A free, open-source communication app for Amazon tablets, for people who don't s
 - **Private.** Everything stays on your device.
 - **Made for families.** Use your own photos and recorded voices, track what's working, and get help from any AI you choose.
 
-> This app is being built. Install steps, screenshots and guides will be added as it's finished. See `ROADMAP.md` for progress.
+> **An early version is ready to try.** It speaks 145 words with pictures, in four voices, with 12 or 24 big buttons on a screen. You can't add your own words, photos or voices yet. It hasn't been tested on a real Fire tablet yet either. See `ROADMAP.md` for progress.
+
+## Try it
+
+- **On a Fire tablet:** open `open-talker.github.io/install` in Silk and follow the steps.
+- **In any browser:** open `open-talker.github.io`. Hold the corner button at the top right for 3 seconds to change the voice or the number of buttons.
+- **On paper:** open `open-talker.github.io/print` on a computer to print the same boards.
 
 ## Using it offline
 
-- **Amazon Fire tablets** (Fire HD 10, Fire Max 11 and Kids editions): setup steps coming soon. Older, smaller Fire tablets may work but aren't supported. Speech works even if the tablet has no built-in voice.
+- **Amazon Fire tablets** (Fire HD 10, Fire Max 11 and Kids editions): install the app as shown above. Older, smaller Fire tablets may work but aren't supported. Speech works even if the tablet has no built-in voice.
 - **Amazon Alexa Tablets** (Alexa Tablet 8, 11, 12 Pro and Kids Tablets): setup steps coming soon.
 - **Amazon Kids profiles:** setup steps coming soon.
 
@@ -25,10 +31,11 @@ Back up regularly from the caregiver settings. Your backup file is the only copy
 - What to build: `SPEC.md`
 - Build order: `ROADMAP.md`
 - Supporting docs: `docs/`
-- Trying it on a tablet: `docs/DEVICE-TEST.md`
+- Testing a tablet: `docs/DEVICE-TEST.md`
+- The Android app: `android/README.md`
 
 Run the app locally by serving the folder, for example `python -m http.server 8000`, then open `http://localhost:8000`. That is for development only; real testing happens on Amazon tablets. Run the tests with `node --test "tests/**/*.test.mjs"`. Run `git config core.hooksPath tools/git-hooks` once, so the tests also run before every commit.
 
 ## License
 
-Code: GPL-3.0, see `LICENSE`. Pictures and sounds keep their own licenses: see `symbols/README.md` and `device-test/audio/README.md`. The app's About screen will list them all.
+Code: GPL-3.0, see `LICENSE`. Pictures and sounds keep their own licenses: see `symbols/README.md`, `audio/README.md` and `device-test/audio/README.md`. The app's grown-ups page lists them all.

@@ -10,8 +10,8 @@ Each phase has a **Done when** line, which is the test that proves it's finished
 
 - [x] Choose the app name (Open Talker) and license (GPL-3.0). Put the name everywhere and add the `LICENSE` file.
 - [ ] Record the details of the **Fire HD 10** used as the main test device: its generation, Fire OS version, and whether it's a Kids edition. The tablet test page reads the first two by itself.
-- [ ] Set up git and a public GitHub repository, with GitHub Pages serving the `main` branch.
-- [x] **Tablet test page:** a tiny test page and a tiny Android test app (see `docs/DEVICE-TEST.md`). They check:
+- [x] Set up git and a public GitHub repository, with GitHub Pages serving the `main` branch.
+- [x] **Tablet test page:** a tiny test page, which also runs inside the Android app (see `docs/DEVICE-TEST.md`). It checks:
     - `speechSynthesis` (does it exist, does it list voices, does it speak) and native text-to-speech
     - audio clip playback
     - service worker and offline use
@@ -23,8 +23,8 @@ Each phase has a **Done when** line, which is the test that proves it's finished
     - a Silk home-screen shortcut
     - the Amazon Kids browser
     - Amazon's Web App Tester
-    - the Android test app, sideloaded
-- [ ] Run the same test on an Alexa Tablet (Chrome or the default browser, installed web app, Android test app, and an Amazon Kids profile), if one is available. Record the results.
+    - the Android app, sideloaded
+- [ ] Run the same test on an Alexa Tablet (Chrome or the default browser, installed web app, Android app, and an Amazon Kids profile), if one is available. Record the results.
 - [ ] Decide the main route for each tablet family (installed web app, Android app package, or both) from those results.
 - [ ] Choose an openly licensed voice for the starter vocabulary's audio clips, confirm its license, and decide the audio format.
 - [x] Download the Mulberry Symbols set (and OpenMoji, if used) with license files. Confirm the licenses from the official sources.
@@ -36,18 +36,20 @@ Each phase has a **Done when** line, which is the test that proves it's finished
 
 ## Phase 1: Speak
 
+The maintainer asked for an early version on 2026-12-24, before Phase 0's tablet tests, so the first user has something to use. Ticked boxes work in a desktop browser and **still need a tablet check**.
+
 - [ ] Layered speech engine: family recording, then pre-made clip, then device voice, then word-by-word fallback (SPEC.md section 3).
-- [ ] Build script in `/tools` that makes the starter vocabulary's clips.
-- [ ] Home core board with message bar: Speak, Backspace, Clear, Repeat last.
-- [ ] Voice settings: voice picker, rate, pitch, volume and word highlighting.
-- [ ] Folders with Home and Back always visible. Folder buttons look different from word buttons.
-- [ ] Starter vocabulary and folders from SPEC.md, colored with the modified Fitzgerald Key.
-- [ ] Yes / No / Maybe board, one tap from anywhere.
+- [x] Build script in `/tools` that makes the starter vocabulary's clips.
+- [x] Home core board with message bar: Speak, Backspace, Clear, Repeat last.
+- [ ] Voice settings: voice picker, rate, pitch, volume and word highlighting. (Done: voice picker and highlighting.)
+- [x] Folders with Home and Back always visible. Folder buttons look different from word buttons.
+- [ ] Starter vocabulary and folders from SPEC.md, colored with the modified Fitzgerald Key. (Done: 12 and 24 buttons. Left: 48 buttons, and the folders that come with it.)
+- [x] Yes / No / Maybe board, one tap from anywhere.
 - [ ] Layouts for every supported tablet size (Alexa Tablet 8, Fire HD 10, Fire Max 11, Alexa Tablet 11 and 12 Pro), in portrait and landscape, with controls clear of kids' case edges.
-- [ ] PWA: manifest, icons and a service worker that caches everything for offline use.
+- [x] PWA: manifest, icons and a service worker that caches everything for offline use.
 - [ ] IndexedDB storage wrapper, with `navigator.storage.persist()`.
 - [ ] Route chosen in Phase 0 working on each tablet family, with setup steps written down, including Amazon Kids.
-- [ ] First Android app package build (the downloadable offline edition), with step-by-step build instructions in `/android`.
+- [x] First Android app package build (the downloadable offline edition), with step-by-step build instructions in `/android`.
 - [ ] Speed check: tap-to-speech under 100 ms on the Fire HD 10, the baseline. Include the first tap after opening the app, and after 2 quiet minutes, when the tablet's audio may be asleep.
 
 **Done when:** on the main Fire HD 10 in airplane mode (and an Alexa Tablet if available), the first user can tap "I", "want", "more" and hear it instantly, including inside an Amazon Kids profile.
@@ -69,7 +71,7 @@ Each phase has a **Done when** line, which is the test that proves it's finished
 - [ ] Skin tone and hair options for people symbols, where the symbol set has them.
 - [ ] Backup and restore of everything as one file, with backup reminders. Single-board export and import.
 - [ ] Profiles: several communicators on one device.
-- [ ] Printable boards and flip books at the real layout.
+- [ ] Printable boards and flip books at the real layout. (Done early: the starter boards print from `/print`.)
 
 **Done when:** a parent can photograph a real cup, put it on a button with their own recorded voice, print the board, back up, delete the app, restore, and everything returns in the same places. No button can be moved without the key.
 
