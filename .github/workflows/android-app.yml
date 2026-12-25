@@ -29,8 +29,9 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Try it on an emulated tablet
-        run: bash android/try-it.sh
+      - name: Try it on an emulated tablet # 75 means GitHub couldn't start the emulator, which isn't the app's fault
+        timeout-minutes: 15
+        run: bash android/try-it.sh || [ $? -eq 75 ]
       - name: Save the pictures and notes to the "android-check" branch
         if: always()
         run: |
