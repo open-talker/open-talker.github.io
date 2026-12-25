@@ -1,0 +1,12 @@
+web engine:     versionName=83.0.4103.106
+ok: the talker opens
+ok: tapping a word adds it to the message
+ok: sound plays
+ok: a folder opens
+ok: a word in a folder joins the message
+ok: the tablet's back button doesn't close the talker
+ok: holding the corner opens the grown-ups page
+ok: back to talking
+ok: it works held upright, and a new message starts after speaking
+ok: after sleeping, it talks without unlocking
+Everything passed.
