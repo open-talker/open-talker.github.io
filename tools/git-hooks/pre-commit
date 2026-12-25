@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs before every commit: the privacy check, then the automated tests.
+node tools/check-private.mjs --commit && node --test --test-reporter=dot "tests/**/*.test.mjs"
