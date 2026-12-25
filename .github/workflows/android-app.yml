@@ -1,25 +1,48 @@
-# Builds the tablet test app and attaches it to a release, so a tablet can download it.
-name: Tablet test app
+# Builds the Android app, tries it on an emulated tablet, and then attaches it to the "early" release for downloading.
+name: Android app
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["android/device-test/**", "device-test/**", ".github/workflows/tablet-test-app.yml"]
+    paths: ["android/**", "files.js", ".github/workflows/android-app.yml"]
 
 permissions:
   contents: write
 
+concurrency:
+  group: android-app
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
-      - run: bash android/device-test/build.sh # Java 17 and the Android SDK are already on this machine
-      - name: Attach the app to the "tablet-test" release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Build the app # Java 17 and the Android SDK are already on this machine
+        run: bash android/build.sh
+      - name: Let the emulator run at full speed
         run: |
-          gh release view tablet-test > /dev/null 2>&1 ||
-            gh release create tablet-test --prerelease --title "Tablet test app" --notes "A small app that checks what a tablet can do. See docs/DEVICE-TEST.md."
-          gh release upload tablet-test android/device-test/build/tablet-test.apk --clobber
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Try it on an emulated tablet
+        run: bash android/try-it.sh
+      - name: Save the pictures and notes to the "android-check" branch
+        if: always()
+        run: |
+          cd android/build/tried
+          git init -q -b android-check
+          git add .
+          git -c user.name="Open Talker" -c user.email="open-talker@users.noreply.github.com" commit -q -m "Emulator check of ${{ github.sha }}"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" android-check
+      - name: Attach the app to the "early" release
+        run: |
+          gh release view early > /dev/null 2>&1 ||
+            gh release create early --prerelease --title "Open Talker, early version" --notes "To install it on a tablet, open open-talker.github.io/install on that tablet."
+          gh release upload early android/build/open-talker.apk --clobber
+      - name: Remove the old tablet test app, which is now part of Open Talker
+        run: gh release delete tablet-test --cleanup-tag --yes || true

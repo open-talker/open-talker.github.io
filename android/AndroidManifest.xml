@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tablet test app: runs the tablet test page as an installed app, so we can try the tablet's own voice. -->
+<!-- Open Talker for Android tablets: the same files as the website, inside an app. build.sh sets the version. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="io.github.open_talker.devicetest"
-    android:versionCode="1"
-    android:versionName="1.0">
+    package="io.github.open_talker">
 
     <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34" />
 
-    <!-- Only used to see whether the tablet is offline. There is no internet permission, so this app can't go online. -->
+    <!-- Only used by the tablet test, to see whether the tablet is offline. There is no internet permission, so this app can't go online. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Android 11 and later hide the tablet's voice from any app that doesn't declare this. -->
@@ -18,14 +16,18 @@
     </queries>
 
     <application
-        android:label="Tablet Test"
+        android:label="Open Talker"
         android:icon="@drawable/icon"
         android:allowBackup="false"
         android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <!-- showWhenLocked: when the tablet wakes up, the talker is there right away, without unlocking.
+             configChanges: turning the tablet never restarts the talker. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode">
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|keyboard|keyboardHidden|navigation|locale|layoutDirection|uiMode">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

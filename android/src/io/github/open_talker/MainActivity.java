@@ -1,17 +1,22 @@
-// Tablet test app: shows the tablet test page from inside the app, and lets the page use the tablet's own voice.
+// Open Talker for Android: shows the talker from files inside the app, and lets it use the tablet's own voice.
 // SPDX-License-Identifier: GPL-3.0-only
-package io.github.open_talker.devicetest;
+package io.github.open_talker;
 
 import android.app.Activity;
+import android.graphics.Color;
+import android.media.AudioManager;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
+import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
@@ -27,6 +32,7 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
     // Google reserves this address for apps that show their own files. Nothing is ever loaded from the internet.
     private static final String HOST = "appassets.androidplatform.net";
+    private static final String TALKER = "https://" + HOST + "/index.html";
     private static final Map<String, String> TYPES = new HashMap<>();
 
     static {
@@ -34,6 +40,7 @@ public class MainActivity extends Activity {
         TYPES.put("js", "text/javascript");
         TYPES.put("css", "text/css");
         TYPES.put("json", "application/json");
+        TYPES.put("svg", "image/svg+xml");
         TYPES.put("png", "image/png");
         TYPES.put("mp3", "audio/mpeg");
         TYPES.put("m4a", "audio/mp4");
@@ -48,6 +55,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedState) {
         super.onCreate(savedState);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC); // the volume buttons always change how loud the talker is
+
         speech = new TextToSpeech(this, status -> speechReady = status == TextToSpeech.SUCCESS);
         speech.setOnUtteranceProgressListener(new UtteranceProgressListener() {
             @Override public void onStart(String id) { tellPage("start"); }
@@ -57,14 +66,39 @@ public class MainActivity extends Activity {
         });
 
         page = new WebView(this);
-        page.getSettings().setJavaScriptEnabled(true);
-        page.getSettings().setDomStorageEnabled(true);
-        page.getSettings().setAllowFileAccess(false);
-        page.getSettings().setAllowContentAccess(false);
+        page.setBackgroundColor(Color.rgb(0xE9, 0xEF, 0xF1)); // the same as the page, so opening it doesn't flash
+        page.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        page.setOnLongClickListener(view -> true); // a long press doesn't select anything
+        page.setHapticFeedbackEnabled(false);
+        WebSettings settings = page.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setMediaPlaybackRequiresUserGesture(false); // the sound is awake before the first tap
+        settings.setTextZoom(100); // the tablet's text size setting would push labels out of their buttons
         page.setWebViewClient(new AppFilesOnly());
         page.addJavascriptInterface(new NativeVoice(), "NativeVoice");
         setContentView(page);
-        page.loadUrl("https://" + HOST + "/device-test/index.html");
+        page.loadUrl(TALKER);
+    }
+
+    /** Hides the tablet's own buttons. Swiping from the edge shows them for a moment. */
+    @SuppressWarnings("deprecation") // the newer way only works on Android 11 and later
+    @Override
+    public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if (!focused) return;
+        page.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+    }
+
+    /** The tablet's back button returns to the talker, and never closes it. */
+    @SuppressWarnings("deprecation") // still the one that's called on every version we support
+    @Override
+    public void onBackPressed() {
+        if (!TALKER.equals(page.getUrl())) page.loadUrl(TALKER);
     }
 
     @Override
@@ -79,7 +113,7 @@ public class MainActivity extends Activity {
             "window.dispatchEvent(new CustomEvent('nativevoice', { detail: '" + what + "' }))", null));
     }
 
-    /** What the test page can ask the tablet to do. */
+    /** What the pages can ask the tablet to do. */
     private class NativeVoice {
         @JavascriptInterface
         public String state() throws JSONException {
@@ -100,11 +134,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void say(String text) {
             speech.setLanguage(Locale.US);
-            if (speech.speak(text, TextToSpeech.QUEUE_FLUSH, null, "test") != TextToSpeech.SUCCESS) tellPage("error");
+            if (speech.speak(text, TextToSpeech.QUEUE_FLUSH, null, "word") != TextToSpeech.SUCCESS) tellPage("error");
         }
     }
 
-    /** Serves the test page from inside the app, and refuses every other address. */
+    /** Serves the pages from inside the app, and refuses every other address. */
     private class AppFilesOnly extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -124,6 +158,13 @@ public class MainActivity extends Activity {
                 }
             }
             return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+        }
+
+        /** If the tablet runs low on memory and stops the page, start it again instead of closing the talker. */
+        @Override
+        public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            recreate();
+            return true;
         }
     }
 }
