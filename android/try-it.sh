@@ -89,18 +89,21 @@ expect 'Buttons on each screen' "holding the corner opens the grown-ups page"
 picture 4-grown-ups
 tap "Back to talking"
 expect 'all done' "back to talking"
+adb shell settings put system user_rotation 1
+expect 'rotation="1"' "it turns upright"
+tap want
+expect 'Message: want.' "it works held upright, and a new message starts after speaking"
+picture 5-upright
+adb shell settings put system user_rotation 0
+expect 'rotation="0"' "it turns back"
 adb shell locksettings set-pin 1234 > /dev/null
 adb shell input keyevent KEYCODE_SLEEP
 sleep 3
 adb shell input keyevent KEYCODE_WAKEUP
 sleep 3
-expect 'all done' "after sleeping, the talker is there without unlocking"
-picture 5-after-sleep
-adb shell settings put system user_rotation 1
-sleep 3
-picture 6-upright
-tap want
-expect 'Message: want.' "it still works held upright, and a new message starts after speaking"
+tap go
+expect 'Message: want go.' "after sleeping, it talks without unlocking"
+picture 6-after-sleep
 errors=$(adb logcat -d | grep -E "Process: io\.github\.open_talker|Uncaught.*appassets" || true)
 [ -z "$errors" ] || fail "no errors in the log: $errors"
 note "Everything passed."

@@ -17,7 +17,9 @@ function makeTile({ type, label, picture }) {
   const image = make("img");
   image.src = encodeURI(`../${picture}`);
   image.alt = "";
-  tile.append(image, make("span", "", label));
+  const face = make("span", "face");
+  face.append(image, make("span", "label", label));
+  tile.append(face);
   return tile;
 }
 

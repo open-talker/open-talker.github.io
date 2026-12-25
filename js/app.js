@@ -83,7 +83,9 @@ function picture(source) {
 function makeTile(button) {
   const tile = make("button", `tile ${button.type}`);
   tile.type = "button";
-  tile.append(picture(button.picture), make("span", "", button.label));
+  const face = make("span", "face");
+  face.append(picture(button.picture), make("span", "label", button.label));
+  tile.append(face);
   onPress(tile, () => (button.action === "folder" ? openBoard(button.opens) : tapWord(button, tile)));
   return tile;
 }
@@ -104,7 +106,7 @@ function buildScreen(id) {
 
 // Shrinks a label only when one of its words is too wide for its button.
 function fitLabels() {
-  const labels = [...board.querySelectorAll(".tile span")];
+  const labels = [...board.querySelectorAll(".tile .label")];
   for (const label of labels) label.style.fontSize = "";
   const sizes = labels.map((label) => [label, label.scrollWidth, label.clientWidth, parseFloat(getComputedStyle(label).fontSize)]);
   for (const [label, needs, has, size] of sizes) {
