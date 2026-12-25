@@ -7,4 +7,4 @@ Every starter word, in four voices, made on a computer with the open [Kokoro-82M
 | `voice-1` | `af_heart` |
 | `voice-2` | `af_heart`, pitch and tone raised 14% to sound younger |
 | `voice-3` | `am_puck` |
-| `voice-4` | `am_puck`, pitch raised 61% and tone raised 22% to sound younger |
+| `voice-4` | `am_puck`, pitch raised 22% and tone raised 10% to sound younger |
