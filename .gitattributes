@@ -8,3 +8,4 @@ tools/git-hooks/* text eol=lf
 *.ogg binary
 *.wav binary
 *.png binary
+*.keystore binary

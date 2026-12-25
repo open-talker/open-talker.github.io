@@ -4,14 +4,15 @@
 /AAC-app-starter.zip
 /.claude/
 
-# Android test app build output
-/android/device-test/build/
+# Android app build output
+/android/build/
 
 # Build output for the offline edition (attached to GitHub Releases instead)
 dist/
 
 # Dev tools
 node_modules/
+__pycache__/
 *.log
 
 # Secrets — never commit API keys

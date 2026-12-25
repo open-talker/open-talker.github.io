@@ -1,38 +1,57 @@
-// Saves the start page and the tablet test on the tablet, so both open with no internet.
-// It sits at the top of the site because it can only look after pages in its own folder and below.
-// Phase 1 replaces it with the app's own version.
+// Keeps a complete copy of the app on the tablet, so it opens and speaks with no internet.
 // SPDX-License-Identifier: GPL-3.0-only
+//
+// files.js lists every file with a fingerprint. A new version is only used once every file has arrived and matches,
+// so a bad connection can never leave a tablet with half an app.
 
-const CACHE = "tablet-test-1";
-const FILES = [
-  "./", "index.html",
-  "device-test/", "device-test/index.html", "device-test/voices.html", "device-test/style.css",
-  "device-test/page.js", "device-test/voices.js", "device-test/result-code.js", "device-test/manifest.json",
-  "device-test/icon-192.png", "device-test/icon-512.png",
-  "device-test/audio/i-want-more.mp3", "device-test/audio/i-want-more.m4a", "device-test/audio/i-want-more.ogg", "device-test/audio/i-want-more.wav",
-  "device-test/audio/alexa.mp3",
-];
+importScripts("files.js"); // sets VERSION and FILES
 
-self.addEventListener("install", (event) => {
-  const fresh = FILES.map((file) => new Request(file, { cache: "reload" }));
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(fresh)).then(() => self.skipWaiting()));
-});
+const NAME = "open-talker-";
+const CACHE = NAME + VERSION;
+
+async function save(cache, file, tries = 4) {
+  if (await cache.match(file)) return;
+  try {
+    const response = await fetch(new Request(file, { cache: "no-cache", integrity: FILES[file] }));
+    if (!response.ok) throw new Error(`${file}: ${response.status}`);
+    await cache.put(file, response);
+  } catch (error) {
+    if (tries <= 1) throw error;
+    await new Promise((done) => setTimeout(done, 1000));
+    await save(cache, file, tries - 1);
+  }
+}
+
+async function saveEverything() {
+  const cache = await caches.open(CACHE);
+  const waiting = Object.keys(FILES);
+  const helper = async () => {
+    while (waiting.length) await save(cache, waiting.pop());
+  };
+  await Promise.all(Array.from({ length: 8 }, helper));
+}
+
+self.addEventListener("install", (event) => event.waitUntil(saveEverything().then(() => self.skipWaiting())));
 
 self.addEventListener("activate", (event) => {
-  // Every page on this site shares the same storage, so only remove this test's own old copies.
-  const isOld = (name) => name.startsWith("tablet-test-") && name !== CACHE;
+  const isOld = (name) => (name.startsWith(NAME) || name.startsWith("tablet-test-")) && name !== CACHE;
   event.waitUntil(caches.keys().then((names) => Promise.all(names.filter(isOld).map((name) => caches.delete(name)))).then(() => self.clients.claim()));
 });
 
-async function savedCopy(request) {
-  const saved = await caches.match(request, { ignoreSearch: true });
+async function answer(request) {
+  const cache = await caches.open(CACHE);
+  const address = new URL(request.url);
+  address.search = "";
+  address.hash = "";
+  if (address.pathname.endsWith("/")) address.pathname += "index.html";
+  const saved = await cache.match(address.href);
   if (saved) return saved;
-  // Someone may type "/device-test" without the last slash.
-  const withSlash = `${request.url}/`;
-  return (await caches.match(withSlash)) ? Response.redirect(withSlash) : Response.error();
+  // Someone may type "/install" without the last slash.
+  if (request.mode === "navigate" && (await cache.match(`${address.href}/index.html`))) return Response.redirect(`${address.href}/`);
+  return fetch(request);
 }
 
-// Uses the newest copy when there's internet, and the saved copy when there isn't.
+// The saved copy always comes first, so nothing waits for the internet.
 self.addEventListener("fetch", (event) => {
-  if (event.request.method === "GET") event.respondWith(fetch(event.request).catch(() => savedCopy(event.request)));
+  if (event.request.method === "GET" && new URL(event.request.url).origin === self.location.origin) event.respondWith(answer(event.request));
 });

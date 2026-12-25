@@ -42,10 +42,11 @@ button, .button {
   cursor: pointer;
 }
 a.button { display: flex; align-items: center; }
+a.main { justify-content: center; }
 button:active, .button:active { border-color: var(--main); }
 button:focus-visible, .button:focus-visible { outline: 4px solid #f2a93b; outline-offset: 2px; }
-button.main { min-height: 112px; border-color: var(--main); background: var(--main); color: #fff; font-size: 28px; text-align: center; }
-button.main:active { background: var(--main-dark); }
+.main { min-height: 112px; border-color: var(--main); background: var(--main); color: #fff; font-size: 28px; text-align: center; }
+.main:active { background: var(--main-dark); }
 .row { display: flex; gap: 14px; margin: 0 0 14px; }
 .row button { margin: 0; text-align: center; }
 .card { margin: 0 0 22px; padding: 22px 26px; border-radius: 14px; background: var(--card); }

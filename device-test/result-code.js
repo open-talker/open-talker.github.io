@@ -20,7 +20,7 @@ const heard = ["not asked", "yes", "no"];
 
 // Every result has a name, its size in bits, a label, and what each value means. They must add up to 51 bits.
 export const FIELDS = [
-  { name: "place", bits: 3, label: "Opened in", means: ["unknown", "Silk", "the home-screen icon", "an Amazon Kids profile", "Amazon's Web App Tester", "the test app", "the test app, in an Amazon Kids profile", "Chrome or another browser"] },
+  { name: "place", bits: 3, label: "Opened in", means: ["unknown", "Silk", "the home-screen icon", "an Amazon Kids profile", "Amazon's Web App Tester", "the Open Talker app", "the Open Talker app, in an Amazon Kids profile", "Chrome or another browser"] },
   { name: "model", bits: 4, label: "Tablet", means: MODELS.map((model) => model.name) },
   { name: "android", bits: 5, label: "Android version", show: (value) => value || "unknown" },
   { name: "chromium", bits: 7, label: "Browser engine", show: (value) => (value ? `Chromium ${value + CHROMIUM_BASE}` : "unknown") },
@@ -60,7 +60,7 @@ export function encode(values) {
 }
 
 export function decode(typed) {
-  const code = typed.toUpperCase().replace(/[\s-]/g, "").replaceAll("O", "0").replace(/[IL]/g, "1");
+  const code = typed.toUpperCase().replace(/[\s-]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
   if (code.length !== LENGTH) throw new Error(`A code has ${LENGTH} letters and numbers. This one has ${code.length}.`);
   let all = 0n;
   for (const letter of code) {

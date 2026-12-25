@@ -1,19 +1,78 @@
 <!doctype html>
-<!-- Start page for the website until the app itself is ready (Phase 1). -->
+<!-- Open Talker: tap a picture and the tablet says the word. This file is the frame; js/app.js fills in the boards. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open Talker</title>
-  <link rel="icon" href="device-test/icon-192.png">
-  <link rel="stylesheet" href="device-test/style.css">
+  <meta name="description" content="A free talking picture app for Amazon tablets.">
+  <meta name="theme-color" content="#e9eff1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <main>
-    <h1>Open Talker</h1>
-    <p>A free, open-source talking picture app for Amazon tablets. It's still being built, so there's no app here yet.</p>
-    <a class="button" href="device-test/">Tablet test</a>
-    <a class="button" href="device-test/voices.html">Pick a voice</a>
-  </main>
+  <div id="talker">
+    <header>
+      <button id="home" class="tool" type="button"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M6 9.5V20h12V9.5"/></svg>Home</button>
+      <button id="back" class="tool" type="button"><svg viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></svg>Back</button>
+      <button id="message" type="button"><span id="words"></span></button>
+      <button id="speak" class="tool" type="button"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.7 6.4a8.2 8.2 0 0 1 0 11.2"/></svg>Speak</button>
+      <button id="erase" class="tool" type="button"><svg viewBox="0 0 24 24"><path d="M9 5h11.500v14H9l-6-7zM11.5 9.500l5 5M16.5 9.500l-5 5"/></svg>Erase</button>
+      <button id="clear" class="tool" type="button"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4h5v3M7 7l1 13h8l1-13"/></svg>Clear</button>
+      <button id="yes-no" class="tool" type="button"><svg viewBox="0 0 24 24"><path d="M2.5 12.500l3 3.500L10.5 8M14.5 9l6 6.500M20.5 9l-6 6.5"/></svg>Yes / No</button>
+      <button id="corner" type="button" aria-label="Grown-ups. Hold for 3 seconds."><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    </header>
+    <main id="board"></main>
+  </div>
+
+  <section id="grownups" aria-label="Grown-ups" hidden>
+    <div class="page">
+      <div class="top">
+        <h1>Grown-ups</h1>
+        <button id="done" class="main" type="button">Back to talking</button>
+      </div>
+
+      <h2>Buttons on each screen</h2>
+      <div class="choices">
+        <button type="button" data-level="1"><b>12 big buttons</b>Best to start with.</button>
+        <button type="button" data-level="2"><b>24 buttons</b>Adds I, you, yes, no, different and break, plus folders for people, feelings, places and body.</button>
+      </div>
+      <p class="quiet">Words keep their place when you add more, so nothing has to be learned twice.</p>
+
+      <h2>Voice</h2>
+      <div class="choices four">
+        <button type="button" data-voice="voice-1"><b>Voice 1</b></button>
+        <button type="button" data-voice="voice-2"><b>Voice 2</b></button>
+        <button type="button" data-voice="voice-3"><b>Voice 3</b></button>
+        <button type="button" data-voice="voice-4"><b>Voice 4</b></button>
+      </div>
+      <p class="quiet">Tap one to hear it and use it. Voices 1 and 3 are the clearest. Voices 2 and 4 are the same two, changed to sound younger.</p>
+
+      <h2>Getting started</h2>
+      <ol>
+        <li><b>Show how it works.</b> Tap a word or two yourself while you talk: "more" with tickles, "all done" after a bath, "go" at the door. Then wait. Nobody has to copy you.</li>
+        <li><b>Answer every tap.</b> Treat it as if they meant it, even when you're not sure. Never hold back food, drink or comfort to get a tap.</li>
+        <li><b>Let them explore.</b> Tapping lots of buttons to hear them is how people learn where words are.</li>
+        <li><b>Start small.</b> Pick one part of the day, such as snack or bath, and use the same few words every time.</li>
+        <li><b>Keep it close, charged and never taken away.</b> This is their voice.</li>
+      </ol>
+
+      <h2>Works without internet?</h2>
+      <p id="offline"></p>
+
+      <h2>Test this tablet</h2>
+      <p>A short test that shows how well this tablet can run Open Talker.</p>
+      <a class="button" href="device-test/index.html">Start the tablet test</a>
+
+      <h2>About</h2>
+      <p>Open Talker is free and open source, under the GPL-3.0 license. It has no accounts, no ads and no tracking. The code is at github.com/open-talker.</p>
+      <p>Pictures: Mulberry Symbols by Steve Lee (mulberrysymbols.org), and OpenMoji, the open-source emoji and icon project (openmoji.org), both CC BY-SA 4.0. The water and feelings pictures are adapted from them.</p>
+      <p>Words: based on the Universal Core vocabulary from the Center for Literacy and Disability Studies, University of North Carolina at Chapel Hill, CC BY 4.0, with changes.</p>
+      <p>Voices: made with the Kokoro voice model, Apache 2.0.</p>
+      <p id="version" class="quiet"></p>
+    </div>
+  </section>
 </body>
 </html>

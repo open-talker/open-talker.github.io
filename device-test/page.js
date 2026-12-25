@@ -4,7 +4,7 @@
 import { CHROMIUM_BASE, FORMATS, MODELS, describe, encode } from "./result-code.js";
 
 const app = document.querySelector("#app");
-const nativeVoice = window.NativeVoice; // only there inside the Android test app
+const nativeVoice = window.NativeVoice; // only there inside the Android app
 const audio = new AudioContext();
 const clips = new Map();
 const values = {};
@@ -38,7 +38,8 @@ function button(label, onTap, className = "") {
 function show(title, ...parts) {
   const heading = el("h1", title);
   heading.tabIndex = -1;
-  app.replaceChildren(heading, ...parts);
+  app.textContent = "";
+  app.append(heading, ...parts);
   heading.focus();
   window.scrollTo(0, 0);
 }
@@ -99,14 +100,15 @@ async function checkOffline() {
   }
   values.offline = 0;
   if (!("serviceWorker" in navigator)) return;
-  values.offline = 1;
-  try {
-    if (navigator.onLine) await within(5000, navigator.serviceWorker.register("../sw.js"));
-    const saved = await within(15000, navigator.serviceWorker.ready.then(() => caches.match("audio/i-want-more.mp3")));
-    if (saved) values.offline = !navigator.onLine && navigator.serviceWorker.controller ? 3 : 2;
-  } catch {
-    // stays at "saving failed"
-  }
+  values.offline = 1; // stays at "saving failed" unless a complete copy arrives
+  const saved = await within(60000, navigator.serviceWorker.ready.then(() => caches.match("audio/i-want-more.mp3")).catch(() => null));
+  if (saved) values.offline = !navigator.onLine && navigator.serviceWorker.controller ? 3 : 2;
+}
+
+// Starts saving a copy of the whole app right away, so it's usually done by the time the questions are.
+function startSaving() {
+  if (nativeVoice || !("serviceWorker" in navigator) || !navigator.onLine) return;
+  navigator.serviceWorker.register("../sw.js", { updateViaCache: "none" }).catch(() => {});
 }
 
 async function checkPromises() {
@@ -177,7 +179,6 @@ async function playClip(file, tap) {
 const workingClip = () => FORMATS.map((format) => `i-want-more.${format}`).find((file) => clips.has(file));
 
 const TEST_LINE = "This is the tablet's own voice.";
-const TEST_APP = "https://github.com/open-talker/open-talker.github.io/releases/download/tablet-test/tablet-test.apk";
 
 function sayInBrowser() {
   return within(5000, new Promise((done) => {
@@ -206,7 +207,7 @@ async function askPlace() {
   const before = nativeVoice
     ? "Before you start, turn on airplane mode and turn the volume up. This app has to talk without internet. Then pick where you opened it."
     : "This takes about two minutes. Turn the volume up, then pick where you opened this page.";
-  show(nativeVoice ? "Tablet test app" : "Tablet test", el("p", before), box);
+  show("Tablet test", el("p", before), box);
   return picked;
 }
 
@@ -291,11 +292,9 @@ function showResults() {
     await questions();
     showResults();
   }));
-  if (navigator.onLine && [1, 7].includes(values.place)) {
-    const getApp = el("a", "Download the tablet test app", "button");
-    getApp.href = TEST_APP;
-    parts.push(getApp);
-  }
+  const back = el("a", "Go to the talker", "button");
+  back.href = "../index.html";
+  parts.push(back);
 
   const table = el("table");
   for (const { name, label, text } of describe(values)) {
@@ -314,13 +313,15 @@ async function questions() {
   await soundStep();
   await voiceStep();
   await alexaStep();
+  show("One moment", el("p", "Saving a copy on this tablet."));
   await checkOffline();
   await save();
 }
 
 async function start() {
   values.standalone = ["standalone", "fullscreen", "minimal-ui"].some((mode) => matchMedia(`(display-mode: ${mode})`).matches) ? 1 : 0;
-  const checks = Promise.allSettled([readDevice(), checkClips(), checkBrowserVoice(), checkOffline(), checkPromises()]);
+  startSaving();
+  const checks = Promise.allSettled([readDevice(), checkClips(), checkBrowserVoice(), checkPromises()]);
   values.place = await askPlace();
   show("One moment", el("p", "Checking this tablet."));
   await checks;
@@ -328,6 +329,7 @@ async function start() {
   if (saved) {
     values.storage = 2;
     Object.assign(values, saved);
+    await checkOffline();
   } else {
     await questions();
   }
