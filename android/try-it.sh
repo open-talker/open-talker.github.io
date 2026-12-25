@@ -63,6 +63,17 @@ expect() { # the words that should be on the screen, and what that proves
   fail "$2"
 }
 
+turn() { # 0 is sideways, 1 is upright
+  local try
+  for try in 1 2 3; do
+    adb shell settings put system user_rotation "$1"
+    sleep 4 # reading the screen locks it the way it's facing, so let it finish turning first
+    if [[ "$(screen)" == *"rotation=\"$1\""* ]]; then return; fi
+  done
+  adb shell dumpsys window displays > "$results/displays.txt" || true
+  fail "turning the tablet"
+}
+
 timeout 120 adb install -r build/open-talker.apk
 engine=$(adb shell dumpsys package com.google.android.webview | grep versionName || true)
 note "web engine: ${engine%%$'\n'*}"
@@ -89,13 +100,11 @@ expect 'Buttons on each screen' "holding the corner opens the grown-ups page"
 picture 4-grown-ups
 tap "Back to talking"
 expect 'all done' "back to talking"
-adb shell settings put system user_rotation 1
-expect 'rotation="1"' "it turns upright"
+turn 1
 tap want
 expect 'Message: want.' "it works held upright, and a new message starts after speaking"
 picture 5-upright
-adb shell settings put system user_rotation 0
-expect 'rotation="0"' "it turns back"
+turn 0
 adb shell locksettings set-pin 1234 > /dev/null
 adb shell input keyevent KEYCODE_SLEEP
 sleep 3
