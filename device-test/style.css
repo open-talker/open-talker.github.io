@@ -1,0 +1,66 @@
+/* Looks for the tablet test pages: large text, large buttons, calm colors, nothing near the screen edges. */
+:root {
+  --ink: #17313b;
+  --quiet: #4d6570;
+  --page: #edf3f5;
+  --card: #ffffff;
+  --line: #c3d3d9;
+  --main: #0f5c6b;
+  --main-dark: #0a4450;
+  --good: #d9efe0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--ink);
+  font: 20px/1.45 system-ui, Roboto, sans-serif;
+}
+main { max-width: 860px; margin: 0 auto; padding: 40px 48px 64px; }
+h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.2; outline: none; }
+h2 { margin: 0 0 8px; font-size: 22px; }
+p { margin: 0 0 18px; max-width: 60ch; }
+ol { margin: 0; padding-left: 28px; }
+li { margin: 6px 0; }
+button, .button {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  margin: 0 0 14px;
+  padding: 14px 24px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
+  cursor: pointer;
+}
+a.button { display: flex; align-items: center; }
+button:active, .button:active { border-color: var(--main); }
+button:focus-visible, .button:focus-visible { outline: 4px solid #f2a93b; outline-offset: 2px; }
+button.main { min-height: 112px; border-color: var(--main); background: var(--main); color: #fff; font-size: 28px; text-align: center; }
+button.main:active { background: var(--main-dark); }
+.row { display: flex; gap: 14px; margin: 0 0 14px; }
+.row button { margin: 0; text-align: center; }
+.card { margin: 0 0 22px; padding: 22px 26px; border-radius: 14px; background: var(--card); }
+.card.good { background: var(--good); }
+.card > :last-child { margin-bottom: 0; }
+.code { margin: 4px 0 10px; font: 700 52px/1.15 ui-monospace, "Roboto Mono", monospace; white-space: nowrap; user-select: all; }
+.quiet { color: var(--quiet); font-size: 17px; }
+#problem { font-weight: 600; }
+#problem:empty { display: none; }
+table { width: 100%; border-collapse: collapse; font-size: 18px; }
+th, td { padding: 9px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+tr:first-child > * { border-top: 0; }
+th { width: 52%; padding-right: 18px; color: var(--quiet); font-weight: 400; }
+td { font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  main { padding: 28px 24px 48px; }
+  .code { font-size: 34px; }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Open Talker tablet test",
+  "short_name": "Tablet test",
+  "description": "Checks what this tablet can do, so we know the best way to run Open Talker on it.",
+  "id": "/device-test/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf3f5",
+  "theme_color": "#0f5c6b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

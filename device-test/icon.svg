@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Open Talker icon: a speech bubble holding three word buttons, in the word-type colors. -->
+  <rect width="512" height="512" fill="#0f5c6b"/>
+  <path d="M136 118h240a44 44 0 0 1 44 44v136a44 44 0 0 1-44 44H262l-74 66v-66h-52a44 44 0 0 1-44-44V162a44 44 0 0 1 44-44z" fill="#fff"/>
+  <rect x="126" y="190" width="76" height="80" rx="16" fill="#f4c430"/>
+  <rect x="218" y="190" width="76" height="80" rx="16" fill="#4caf6d"/>
+  <rect x="310" y="190" width="76" height="80" rx="16" fill="#4b93d8"/>
+</svg>
