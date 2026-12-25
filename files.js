@@ -1,5 +1,5 @@
 // Made by tools/make-file-list.mjs. Don't edit it by hand.
-self.VERSION = "76bfa519";
+self.VERSION = "1fb9f522";
 self.FILES = {
   "audio/voice-1/all-done.mp3": "sha256-u2TOyYHGF5LqGV/HtHy4SKF1KeHqn4yBqyhh6yfpgGw=",
   "audio/voice-1/apple.mp3": "sha256-vOAhMhkgfX5JbFlUsWxnogbmVdeJvevxmTADFmCRnKE=",
@@ -600,7 +600,7 @@ self.FILES = {
   "js/layout.js": "sha256-NTwReQ/vUuyf+2gPxkDjRFWUiA4uOXxpNQLKtOwPwxY=",
   "js/message.js": "sha256-sV5TstyoDWQrLAwt9KJPKiPDPBpC2Pf/BPPMfHSYjw0=",
   "js/settings.js": "sha256-IvAciL5Di6XJOJZhkS1B07qch1OsgxSkPJUfz1oZJ4M=",
-  "js/speech.js": "sha256-uSqHthA4+zQnPbeiXQAhZt+MUXaRHkmEgr88BIHSFlE=",
+  "js/speech.js": "sha256-NFzSlZEogAZvoyvfePobIFamYnhNDTrDioaIZOvj4NM=",
   "js/starter-boards.js": "sha256-w2kmG08XmyYKMQFG6TiOrk7+RL0l4D2zRkgyhLoZq0M=",
   "manifest.json": "sha256-CWp55raYiaHeZEdmnk3kwDZup7qw4bzSucP1Gk2+fGU=",
   "print/index.html": "sha256-0L09rD7ayvuElr9AHs/5vkMabFZZlma6gMPoIwyT0JQ=",

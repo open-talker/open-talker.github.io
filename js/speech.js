@@ -33,7 +33,6 @@ export function createSpeaker(startVoice) {
   let context;
   let turn = 0; // goes up each time something new is said, so older speech knows to stop
   let playing = [];
-  let timers = [];
   let stopped = () => {}; // tells the screen that the current speech ended, even if it was cut short
   let watch;
   let lastTap = { clock: -1, at: 0 };
@@ -88,8 +87,6 @@ export function createSpeaker(startVoice) {
   }
 
   function hush() {
-    timers.forEach(clearTimeout);
-    timers = [];
     for (const { source, volume } of playing) {
       volume.gain.setTargetAtTime(0, context.currentTime, 0.008); // a very quick fade, so stopping doesn't click
       source.stop(context.currentTime + 0.04);
@@ -99,23 +96,27 @@ export function createSpeaker(startVoice) {
     stopped = () => {};
   }
 
+  // Everything here follows the sound itself, never a timer. A tablet that's waking up can start its sound late, and a
+  // timer would cut the first word short.
   function playClips(clips, onWord) {
-    stopped = () => onWord(-1);
+    const mine = turn;
+    const words = clips.map((clip, i) => ({ clip, i })).filter(({ clip }) => clip);
     let start = context.currentTime;
-    const now = start;
-    clips.forEach((clip, i) => {
-      if (!clip) return;
+    words.forEach(({ clip }, n) => {
       const source = context.createBufferSource();
       const volume = context.createGain();
       source.buffer = clip;
       source.connect(volume);
       volume.connect(context.destination);
+      source.onended = () => {
+        if (mine === turn) onWord(n + 1 < words.length ? words[n + 1].i : -1);
+      };
       source.start(start);
       playing.push({ source, volume });
-      timers.push(setTimeout(() => onWord(i), (start - now) * 1000));
       start += clip.duration + GAP;
     });
-    timers.push(setTimeout(hush, (start - now) * 1000));
+    stopped = () => onWord(-1);
+    onWord(words[0].i);
   }
 
   // Says the words in order. onWord(i) runs as each one starts, and onWord(-1) when it ends or is cut short.
