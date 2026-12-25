@@ -1,0 +1,28 @@
+# Private family notes: never commit these (see CLAUDE.md)
+/private/
+/CLAUDE.local.md
+/AAC-app-starter.zip
+/.claude/
+
+# Android test app build output
+/android/device-test/build/
+
+# Build output for the offline edition (attached to GitHub Releases instead)
+dist/
+
+# Dev tools
+node_modules/
+*.log
+
+# Secrets — never commit API keys
+.env
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
